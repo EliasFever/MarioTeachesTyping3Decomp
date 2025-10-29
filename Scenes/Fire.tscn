@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://by8xno0pglw5d"]
+
+[ext_resource type="Texture2D" uid="uid://d2jm7e01ibjem" path="res://Art/Particles/smudge2.png" id="1"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xhvew"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_127um"]
+offsets = PackedFloat32Array(0, 0.0775194, 0.224806, 0.503876, 0.693798, 1)
+colors = PackedColorArray(1, 0.737255, 0, 0, 1, 0.796078, 0, 1, 1, 0.431373, 0, 1, 1, 0.431373, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0)
+
+[node name="Fire" type="CPUParticles2D"]
+material = SubResource("CanvasItemMaterial_xhvew")
+emitting = false
+amount = 80
+texture = ExtResource("1")
+emission_shape = 3
+emission_rect_extents = Vector2(80, 0)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 250.0
+initial_velocity_max = 250.0
+angular_velocity_min = -197.65
+angular_velocity_max = 131.76
+color_ramp = SubResource("Gradient_127um")

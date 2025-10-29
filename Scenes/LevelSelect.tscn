@@ -1,0 +1,369 @@
+[gd_scene load_steps=11 format=3 uid="uid://b8s1s4xdh0vqo"]
+
+[ext_resource type="Script" path="res://Scripts/LevelSelectController.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bsq31xbauo1j1" path="res://Scenes/FullScreenController.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://biaanxkpy8ik5" path="res://Art/menuBG2export.png" id="3"]
+[ext_resource type="Theme" uid="uid://ds4hqxrhkln7x" path="res://Themes/mainTheme.tres" id="4"]
+[ext_resource type="FontFile" uid="uid://dp4d5g2k0g7w8" path="res://Fonts/Baroque Antique Script.ttf" id="5"]
+[ext_resource type="Texture2D" uid="uid://dydmowjcat28v" path="res://Art/checkmark.png" id="6"]
+[ext_resource type="Shader" path="res://Shaders/ChromaKeyShader.gdshader" id="7"]
+[ext_resource type="Script" path="res://Scripts/BlackFade.gd" id="8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tyjof"]
+shader = ExtResource("7")
+shader_parameter/chroma_key_color = Color(0, 1, 0, 1)
+shader_parameter/pickup_range = 0.75
+shader_parameter/fade_amount = 0.1
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_n6mk7"]
+file = "res://Video/idle16Bit.ogv"
+
+[node name="Node2D" type="Node2D"]
+
+[node name="LevelSelectController" type="Node" parent="." node_paths=PackedStringArray("PlayerNameLabel", "levelButtons", "VideoPlayer", "BlackFade")]
+script = ExtResource("1")
+PlayerNameLabel = NodePath("../CanvasLayer/Control/PlayerNameLabel")
+levelButtons = [NodePath("../CanvasLayer/Control/VBoxContainer/ButtonLevel1"), NodePath("../CanvasLayer/Control/VBoxContainer/ButtonLevel2"), NodePath("../CanvasLayer/Control/VBoxContainer/ButtonLevel3"), NodePath("../CanvasLayer/Control/VBoxContainer/ButtonLevel4"), NodePath("../CanvasLayer/Control/VBoxContainer/ButtonLevel5")]
+VideoPlayer = NodePath("../CanvasLayer/Control/MarioVideoPlayer")
+BlackFade = NodePath("../CanvasLayer/BlackFade")
+
+[node name="FullScreenController" parent="." instance=ExtResource("2")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34902, 0.423529, 0.898039, 1)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("3")
+
+[node name="PlayerNameLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -166.5
+offset_right = 166.5
+offset_bottom = 80.0
+grow_horizontal = 2
+theme = ExtResource("4")
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 0
+text = "Welcome Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonBack" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -55.0
+offset_right = 90.0
+offset_bottom = -10.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/ButtonBack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "BACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -157.5
+offset_bottom = 157.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ButtonLevel1" type="Button" parent="CanvasLayer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LESSON 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel1"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Checkmark" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel1"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -16.0
+offset_right = -13.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("6")
+
+[node name="ButtonLevel2" type="Button" parent="CanvasLayer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LESSON 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Checkmark" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel2"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -16.0
+offset_right = -13.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("6")
+
+[node name="ButtonLevel3" type="Button" parent="CanvasLayer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LESSON 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel3"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Checkmark" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel3"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -16.0
+offset_right = -13.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("6")
+
+[node name="ButtonLevel4" type="Button" parent="CanvasLayer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LESSON 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel4"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Checkmark" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel4"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -16.0
+offset_right = -13.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("6")
+
+[node name="ButtonLevel5" type="Button" parent="CanvasLayer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LESSON 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel5"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Checkmark" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer/ButtonLevel5"]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -16.0
+offset_right = -13.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("6")
+
+[node name="MarioVideoPlayer" type="VideoStreamPlayer" parent="CanvasLayer/Control"]
+material = SubResource("ShaderMaterial_tyjof")
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -120.0
+offset_right = 320.0
+offset_bottom = 120.0
+grow_vertical = 2
+stream = SubResource("VideoStreamTheora_n6mk7")
+volume_db = 0.99999994
+
+[node name="BlackFade" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("8")
+
+[connection signal="button_up" from="CanvasLayer/Control/ButtonBack" to="LevelSelectController" method="_on_button_back_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/VBoxContainer/ButtonLevel1" to="LevelSelectController" method="_on_button_level_1_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/VBoxContainer/ButtonLevel2" to="LevelSelectController" method="_on_button_level_2_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/VBoxContainer/ButtonLevel3" to="LevelSelectController" method="_on_button_level_3_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/VBoxContainer/ButtonLevel4" to="LevelSelectController" method="_on_button_level_4_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/VBoxContainer/ButtonLevel5" to="LevelSelectController" method="_on_button_level_5_button_up"]

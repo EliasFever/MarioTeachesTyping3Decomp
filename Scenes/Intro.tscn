@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://dg8msu3g0ne50"]
+
+[ext_resource type="PackedScene" uid="uid://bsq31xbauo1j1" path="res://Scenes/FullScreenController.tscn" id="1"]
+[ext_resource type="Script" path="res://Scripts/IntroController.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://bbne5t7dsfpbs" path="res://Audio/SFX/sfx5Short.wav" id="3"]
+[ext_resource type="Texture2D" uid="uid://b6dgx2ggbtbud" path="res://Art/trashLogo.png" id="4"]
+[ext_resource type="Script" path="res://Scripts/FadeTexture.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://d3wcknxfwj5h" path="res://Art/warning.png" id="6"]
+[ext_resource type="Script" path="res://Scripts/BlackFade.gd" id="7"]
+
+[node name="Intro" type="Node2D"]
+
+[node name="FullScreenController" parent="." instance=ExtResource("1")]
+
+[node name="IntroController" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Jingle" type="AudioStreamPlayer2D" parent="IntroController"]
+stream = ExtResource("3")
+panning_strength = 0.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="IntroController"]
+
+[node name="ColorRect2" type="ColorRect" parent="IntroController/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Logo" type="TextureRect" parent="IntroController/CanvasLayer"]
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("4")
+script = ExtResource("5")
+
+[node name="Warning" type="TextureRect" parent="IntroController/CanvasLayer"]
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("6")
+script = ExtResource("5")
+
+[node name="BlackFade" type="ColorRect" parent="IntroController/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("7")

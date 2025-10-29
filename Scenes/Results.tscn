@@ -1,0 +1,214 @@
+[gd_scene load_steps=14 format=3 uid="uid://bmyg0450ly53e"]
+
+[ext_resource type="AudioStream" uid="uid://cc05lq58qo3ji" path="res://Audio/Music/mttMagicKey.wav" id="1"]
+[ext_resource type="Script" path="res://Scripts/MusicFader.gd" id="2"]
+[ext_resource type="Script" path="res://Scripts/ResultsController.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://bsq31xbauo1j1" path="res://Scenes/FullScreenController.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://bxtwqenvkoq2w" path="res://Art/resultsBGExport.png" id="5"]
+[ext_resource type="Theme" uid="uid://ds4hqxrhkln7x" path="res://Themes/mainTheme.tres" id="6"]
+[ext_resource type="FontFile" uid="uid://dp4d5g2k0g7w8" path="res://Fonts/Baroque Antique Script.ttf" id="7"]
+[ext_resource type="FontFile" uid="uid://b1o5e6wdfrwwv" path="res://Fonts/kongtext.ttf" id="8"]
+[ext_resource type="Texture2D" uid="uid://bxu3yetm2aise" path="res://Art/newspaper2.png" id="9"]
+[ext_resource type="Shader" path="res://Shaders/ChromaKeyShader.gdshader" id="10"]
+[ext_resource type="Script" path="res://Scripts/BlackFade.gd" id="11"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tyjof"]
+shader = ExtResource("10")
+shader_parameter/chroma_key_color = Color(0, 1, 0, 1)
+shader_parameter/pickup_range = 0.75
+shader_parameter/fade_amount = 0.1
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_783n8"]
+file = "res://Video/idle16Bit.ogv"
+
+[node name="Node2D" type="Node2D"]
+
+[node name="MusResults" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1")
+panning_strength = 0.0
+script = ExtResource("2")
+fadeSpeed = 1.0
+
+[node name="ResultsController" type="Node" parent="." node_paths=PackedStringArray("PlayerNameLabel", "TimeLabel", "WPMLabel", "ErrorsLabel", "VideoPlayer", "Music", "BlackFade", "NewsPaper")]
+script = ExtResource("3")
+PlayerNameLabel = NodePath("../CanvasLayer/Control/Blackboard/VBoxContainer/PlayerNameLabel")
+TimeLabel = NodePath("../CanvasLayer/Control/Blackboard/VBoxContainer/TimeLabel")
+WPMLabel = NodePath("../CanvasLayer/Control/Blackboard/VBoxContainer/WPMLabel")
+ErrorsLabel = NodePath("../CanvasLayer/Control/Blackboard/VBoxContainer/ErrorsLabel")
+VideoPlayer = NodePath("../CanvasLayer/MarioVideoPlayer")
+Music = NodePath("../MusResults")
+BlackFade = NodePath("../CanvasLayer/BlackFade")
+NewsPaper = NodePath("../CanvasLayer/Newspaper")
+
+[node name="FullScreenController" parent="." instance=ExtResource("4")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34902, 0.423529, 0.898039, 1)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("5")
+
+[node name="ResultsLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -166.5
+offset_right = 166.5
+offset_bottom = 80.0
+grow_horizontal = 2
+theme = ExtResource("6")
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7")
+theme_override_font_sizes/font_size = 0
+text = "Results"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Blackboard" type="Control" parent="CanvasLayer/Control"]
+anchors_preset = 0
+offset_left = 47.0
+offset_top = 149.0
+offset_right = 364.0
+offset_bottom = 361.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/Blackboard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerNameLabel" type="Label" parent="CanvasLayer/Control/Blackboard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("6")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 16
+text = "Player"
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/Control/Blackboard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("6")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 16
+text = "Time:0"
+
+[node name="WPMLabel" type="Label" parent="CanvasLayer/Control/Blackboard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("6")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 16
+text = "WPM:0"
+
+[node name="ErrorsLabel" type="Label" parent="CanvasLayer/Control/Blackboard/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("6")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("8")
+theme_override_font_sizes/font_size = 16
+text = "Errors:0"
+
+[node name="Newspaper" type="TextureRect" parent="CanvasLayer"]
+visible = false
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("9")
+
+[node name="ContinueButton" type="Button" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -65.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("6")
+
+[node name="Label" type="Label" parent="CanvasLayer/ContinueButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "CONTINUE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarioVideoPlayer" type="VideoStreamPlayer" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_tyjof")
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -120.0
+offset_bottom = 120.0
+grow_horizontal = 0
+grow_vertical = 2
+stream = SubResource("VideoStreamTheora_783n8")
+volume_db = 2.0
+autoplay = true
+
+[node name="BlackFade" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("11")
+
+[connection signal="button_up" from="CanvasLayer/ContinueButton" to="ResultsController" method="_on_continue_button_button_up"]

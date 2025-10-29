@@ -1,0 +1,1168 @@
+[gd_scene load_steps=91 format=3 uid="uid://c21vcipbhprqs"]
+
+[ext_resource type="AudioStream" uid="uid://dfj6f4tfr0cbr" path="res://Audio/SFX/flashBad.wav" id="1"]
+[ext_resource type="AudioStream" uid="uid://bheoy2ct5q5dn" path="res://Audio/SFX/DING.WAV" id="2"]
+[ext_resource type="AudioStream" uid="uid://5thh0v3568e1" path="res://Audio/SFX/CHIMES.WAV" id="3"]
+[ext_resource type="AudioStream" uid="uid://bt8lmo5nvckfx" path="res://Audio/SFX/buzz.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://desr6yxealmei" path="res://Audio/SFX/slideUp.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://fvh648nxf4qn" path="res://Audio/SFX/slideDown.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://32ywgu4d4jjr" path="res://Audio/SFX/Hurt1.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://wilo7q1f3fxv" path="res://Audio/SFX/Hurt2.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://dm8oxj3qqtaow" path="res://Audio/SFX/Hurt3.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://bby6vo8hint2y" path="res://Audio/SFX/HurtFinal.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://dj0nk7mq55eu" path="res://Audio/SFX/sax/saxFinal.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://kt3iw0f7kwdv" path="res://Audio/SFX/Explosion44.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://ch2bgj1jws37e" path="res://Audio/SFX/Fire/FireExplosion.wav" id="13"]
+[ext_resource type="AudioStream" uid="uid://dqxk1gg438sqh" path="res://Audio/SFX/Fire/FireIdleLoop.wav" id="14"]
+[ext_resource type="AudioStream" uid="uid://bi70xeqdkv2uc" path="res://Audio/SFX/sax/short/sax1.wav" id="15"]
+[ext_resource type="AudioStream" uid="uid://dwyrprqvu1bod" path="res://Audio/SFX/sax/short/sax2.wav" id="16"]
+[ext_resource type="AudioStream" uid="uid://d1m7bimdulwgt" path="res://Audio/SFX/sax/short/sax3.wav" id="17"]
+[ext_resource type="AudioStream" uid="uid://c1yjeyot1a3y7" path="res://Audio/SFX/sax/short/sax4.wav" id="18"]
+[ext_resource type="AudioStream" uid="uid://cv6yxxpy70bqo" path="res://Audio/SFX/sax/short/sax5.wav" id="19"]
+[ext_resource type="AudioStream" uid="uid://er8dji2o1xx1" path="res://Audio/Music/mttSaxIntro.wav" id="20"]
+[ext_resource type="AudioStream" uid="uid://b8phejq1jloh0" path="res://Audio/Music/mttSax2.wav" id="21"]
+[ext_resource type="Script" path="res://Scripts/MusicFader.gd" id="22"]
+[ext_resource type="AudioStream" uid="uid://dr1ygcm6p1a44" path="res://Audio/Music/mttSaxDrums.wav" id="23"]
+[ext_resource type="AudioStream" uid="uid://b51oj5s2ogcrj" path="res://Audio/Music/mttOutside.wav" id="24"]
+[ext_resource type="AudioStream" uid="uid://7yx03hrrwdv8" path="res://Audio/Music/mttExpress.wav" id="25"]
+[ext_resource type="AudioStream" uid="uid://brukou8c177pi" path="res://Audio/Music/mttWater.wav" id="26"]
+[ext_resource type="AudioStream" uid="uid://bvvy2inl7t0f8" path="res://Audio/Music/mttFlagPole.wav" id="27"]
+[ext_resource type="AudioStream" uid="uid://icj4wnuxyqe0" path="res://Audio/Music/Jupiter.wav" id="28"]
+[ext_resource type="AudioStream" uid="uid://t4uto4fv4b0t" path="res://Audio/Music/mttClearSax.wav" id="29"]
+[ext_resource type="Script" path="res://Scripts/InputController.gd" id="30"]
+[ext_resource type="PackedScene" uid="uid://jy3um8dieagc" path="res://Scenes/Static1.tscn" id="31"]
+[ext_resource type="PackedScene" uid="uid://dp01g77d0vfof" path="res://Scenes/Static2.tscn" id="32"]
+[ext_resource type="PackedScene" uid="uid://bsq31xbauo1j1" path="res://Scenes/FullScreenController.tscn" id="33"]
+[ext_resource type="Texture2D" uid="uid://cq1ewakmg713q" path="res://Art/evilBG.png" id="34"]
+[ext_resource type="Texture2D" uid="uid://brwcmroywwktg" path="res://Art/marioBGEdit.png" id="35"]
+[ext_resource type="Texture2D" uid="uid://hn0w735ffx2d" path="res://Art/outlook.png" id="36"]
+[ext_resource type="Texture2D" uid="uid://bvoqk0desmsfq" path="res://Art/raz.png" id="37"]
+[ext_resource type="Script" path="res://Scripts/FadeInSlow.gd" id="38"]
+[ext_resource type="Script" path="res://Scripts/HappyEffects.gd" id="39"]
+[ext_resource type="Texture2D" uid="uid://bojqagw68sdyn" path="res://Art/rainbow.png" id="40"]
+[ext_resource type="Texture2D" uid="uid://cv8suekefsc1x" path="res://Art/smile.png" id="41"]
+[ext_resource type="Script" path="res://Scripts/Bounce.gd" id="42"]
+[ext_resource type="Texture2D" uid="uid://6vlk85vfa54i" path="res://Art/flower.png" id="43"]
+[ext_resource type="Script" path="res://Scripts/Spin.gd" id="44"]
+[ext_resource type="PackedScene" uid="uid://cmv3vtf6fsp57" path="res://Scenes/GroundBricks.tscn" id="45"]
+[ext_resource type="Texture2D" uid="uid://bt83fafqjhdso" path="res://Art/flagpole.png" id="46"]
+[ext_resource type="PackedScene" uid="uid://efcvai7pamun" path="res://Scenes/fireworks.tscn" id="47"]
+[ext_resource type="PackedScene" uid="uid://bgf81ns3cx2h4" path="res://Scenes/Player.tscn" id="48"]
+[ext_resource type="Script" path="res://Scripts/UIHolder.gd" id="49"]
+[ext_resource type="Theme" uid="uid://ds4hqxrhkln7x" path="res://Themes/mainTheme.tres" id="50"]
+[ext_resource type="FontFile" uid="uid://b1o5e6wdfrwwv" path="res://Fonts/kongtext.ttf" id="51"]
+[ext_resource type="Texture2D" uid="uid://6shnoibstc2b" path="res://Art/outlookOverlay.png" id="52"]
+[ext_resource type="Texture2D" uid="uid://ca3oxgpmteyu6" path="res://Art/err.png" id="53"]
+[ext_resource type="Texture2D" uid="uid://btyjm5uqsdx5m" path="res://Art/email sent.png" id="54"]
+[ext_resource type="Script" path="res://Scripts/Shake.gd" id="55"]
+[ext_resource type="Shader" path="res://Shaders/ChromaKeyShader.gdshader" id="56"]
+[ext_resource type="PackedScene" uid="uid://by8xno0pglw5d" path="res://Scenes/Fire.tscn" id="57"]
+[ext_resource type="FontFile" uid="uid://cl8e686u3q2wd" path="res://Fonts/Bigboy.ttf" id="58"]
+[ext_resource type="Script" path="res://Scripts/FinalLevelController.gd" id="59"]
+[ext_resource type="PackedScene" uid="uid://bxd6xpu4lmoqk" path="res://Scenes/Star.tscn" id="60"]
+[ext_resource type="Script" path="res://Scripts/FinalLevel/FinalLevelStateMachine.gd" id="61"]
+[ext_resource type="Script" path="res://Scripts/FinalLevel/Part0State.gd" id="62"]
+[ext_resource type="Script" path="res://Scripts/FinalLevel/TypingBadState.gd" id="63"]
+[ext_resource type="Script" path="res://Scripts/FinalLevel/TypingGoodState.gd" id="64"]
+[ext_resource type="Script" path="res://Scripts/FinalLevel/Part1State.gd" id="65"]
+[ext_resource type="Script" path="res://Scripts/FinalLevel/Part2State.gd" id="66"]
+[ext_resource type="Script" path="res://Scripts/FinalLevel/Part3State.gd" id="67"]
+[ext_resource type="Texture2D" uid="uid://clmoan4gxc64k" path="res://Art/billyCPixel.png" id="68"]
+[ext_resource type="Script" path="res://Scripts/BillyC.gd" id="69"]
+[ext_resource type="Texture2D" uid="uid://bhbvpncbxbhdv" path="res://Art/speechBubble.png" id="70"]
+[ext_resource type="Script" path="res://Scripts/SpeechBubble.gd" id="71"]
+[ext_resource type="Texture2D" uid="uid://rcgoj3evjgo1" path="res://Art/popup.png" id="72"]
+[ext_resource type="Script" path="res://Scripts/PopupAd.gd" id="73"]
+[ext_resource type="Texture2D" uid="uid://beh3im4ovn7ft" path="res://Art/popup2.png" id="74"]
+[ext_resource type="Script" path="res://Scripts/FlashColor.gd" id="75"]
+[ext_resource type="Script" path="res://Scripts/TryTypingLabel.gd" id="76"]
+[ext_resource type="Script" path="res://Scripts/PauseMenu.gd" id="77"]
+[ext_resource type="Texture2D" uid="uid://lf26r5ph4l5y" path="res://Art/pauseMenu2.png" id="78"]
+[ext_resource type="Script" path="res://Scripts/BlackFade.gd" id="79"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0repl"]
+shader = ExtResource("56")
+shader_parameter/chroma_key_color = Color(0, 1, 0, 1)
+shader_parameter/pickup_range = 0.75
+shader_parameter/fade_amount = 0.1
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_jux5c"]
+file = "res://Video/idle16Bit.ogv"
+
+[sub_resource type="Animation" id="Animation_at42d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("72")]
+}
+
+[sub_resource type="Animation" id="Animation_o1y0s"]
+resource_name = "popup"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("72"), ExtResource("74")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jgkvg"]
+_data = {
+"RESET": SubResource("Animation_at42d"),
+"popup": SubResource("Animation_o1y0s")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0x7ly"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o2w5u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w2tuh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cym12"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yw42e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_65k8e"]
+bg_color = Color(0.34902, 0.423529, 0.898039, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="SFXFlashGood" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("1")
+volume_db = -30.0
+panning_strength = 0.0
+
+[node name="SFXFlashBad" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("1")
+panning_strength = 0.0
+
+[node name="SFXWinDing" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("2")
+panning_strength = 0.0
+
+[node name="SFXWinChimes" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("3")
+panning_strength = 0.0
+
+[node name="SFXBuzz" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("4")
+panning_strength = 0.0
+
+[node name="SFXSlideUp" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("5")
+panning_strength = 0.0
+
+[node name="SFXSlideDown" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("6")
+panning_strength = 0.0
+
+[node name="SFXMarioHurt" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("7")
+volume_db = -8.0
+panning_strength = 0.0
+
+[node name="SFXMarioHurt2" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("8")
+volume_db = -8.0
+panning_strength = 0.0
+
+[node name="SFXMarioHurt3" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("9")
+volume_db = -15.0
+panning_strength = 0.0
+
+[node name="SFXMarioHurt4" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("9")
+volume_db = -10.0
+panning_strength = 0.0
+
+[node name="SFXMarioHurtFinal" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("10")
+panning_strength = 0.0
+
+[node name="SFXSaxLast" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("11")
+max_polyphony = 3
+panning_strength = 0.0
+
+[node name="SFXFirework" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("12")
+max_polyphony = 4
+panning_strength = 0.0
+
+[node name="SFXFireStart" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("13")
+max_polyphony = 4
+panning_strength = 0.0
+
+[node name="SFXFireLoop" type="AudioStreamPlayer2D" parent="SFX"]
+stream = ExtResource("14")
+max_polyphony = 4
+panning_strength = 0.0
+
+[node name="Sax" type="Node" parent="SFX"]
+
+[node name="SFXSax1" type="AudioStreamPlayer2D" parent="SFX/Sax"]
+stream = ExtResource("15")
+volume_db = 3.0
+max_polyphony = 3
+panning_strength = 0.0
+
+[node name="SFXSax2" type="AudioStreamPlayer2D" parent="SFX/Sax"]
+stream = ExtResource("16")
+volume_db = 3.0
+max_polyphony = 3
+panning_strength = 0.0
+
+[node name="SFXSax3" type="AudioStreamPlayer2D" parent="SFX/Sax"]
+stream = ExtResource("17")
+volume_db = 3.0
+max_polyphony = 3
+panning_strength = 0.0
+
+[node name="SFXSax4" type="AudioStreamPlayer2D" parent="SFX/Sax"]
+stream = ExtResource("18")
+volume_db = 3.0
+max_polyphony = 3
+panning_strength = 0.0
+
+[node name="SFXSax5" type="AudioStreamPlayer2D" parent="SFX/Sax"]
+stream = ExtResource("19")
+volume_db = 3.0
+max_polyphony = 3
+panning_strength = 0.0
+
+[node name="Music" type="Node" parent="."]
+
+[node name="MusSaxIntro" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("20")
+volume_db = 2.0
+panning_strength = 0.0
+
+[node name="MusSax" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("21")
+volume_db = 2.0
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 0.1
+
+[node name="MusSaxDrums" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("23")
+volume_db = 5.0
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 0.25
+
+[node name="MusOutside" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("24")
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 0.25
+
+[node name="MusExpress" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("25")
+volume_db = -2.0
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 0.25
+
+[node name="MusWater" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("26")
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 0.25
+
+[node name="MusClear" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("27")
+volume_db = 3.0
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 0.25
+
+[node name="MusAmbient" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("28")
+volume_db = -80.0
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 3.0
+
+[node name="MusClearSax" type="AudioStreamPlayer2D" parent="Music"]
+stream = ExtResource("29")
+volume_db = 2.0
+panning_strength = 0.0
+script = ExtResource("22")
+fadeSpeed = 3.0
+
+[node name="InputController" type="Node" parent="." node_paths=PackedStringArray("PauseMenu", "Player", "GroundBricks", "StandardBackground", "EmailBackground", "EvilBackground", "Raz", "UIHolderStandard", "UIHolderEmail", "SFXWinDing", "SFXWinChimes", "SFXBuzz", "SFXFlashGood", "SFXFlashBad", "SFXFirework", "MusSaxIntro", "MusSax", "MusSaxDrums", "MusOutside", "MusExpress", "MusWater", "MusClear", "MusAmbient", "MusClearSax", "Level5Controller", "BlackFade", "FlagPole", "VideoPlayer")]
+script = ExtResource("30")
+PauseMenu = NodePath("../CanvasLayer/PauseMenu")
+Player = NodePath("../Player")
+GroundBricks = NodePath("../GroundBricks")
+StandardBackground = NodePath("../MarioBg")
+EmailBackground = NodePath("../OutLookBG")
+EvilBackground = NodePath("../EvilBG")
+Raz = NodePath("../Raz")
+UIHolderStandard = NodePath("../CanvasLayer/UIHolderStandard")
+UIHolderEmail = NodePath("../CanvasLayer/UIHolderEmail")
+SFXWinDing = NodePath("../SFX/SFXWinDing")
+SFXWinChimes = NodePath("../SFX/SFXWinChimes")
+SFXBuzz = NodePath("../SFX/SFXBuzz")
+SFXFlashGood = NodePath("../SFX/SFXFlashGood")
+SFXFlashBad = NodePath("../SFX/SFXFlashBad")
+SFXFirework = NodePath("../SFX/SFXFirework")
+MusSaxIntro = NodePath("../Music/MusSaxIntro")
+MusSax = NodePath("../Music/MusSax")
+MusSaxDrums = NodePath("../Music/MusSaxDrums")
+MusOutside = NodePath("../Music/MusOutside")
+MusExpress = NodePath("../Music/MusExpress")
+MusWater = NodePath("../Music/MusWater")
+MusClear = NodePath("../Music/MusClear")
+MusAmbient = NodePath("../Music/MusAmbient")
+MusClearSax = NodePath("../Music/MusClearSax")
+Level5Controller = NodePath("../CanvasLayer/FinalLevelController")
+BlackFade = NodePath("../CanvasLayer/BlackFade")
+FlagPole = NodePath("../FlagPole")
+GlitchStatic1 = ExtResource("31")
+GlitchStatic2 = ExtResource("32")
+VideoPlayer = NodePath("../CanvasLayer/MarioHead/MarioVideoPlayer")
+
+[node name="FullScreenController" parent="." instance=ExtResource("33")]
+
+[node name="EvilBG" type="Sprite2D" parent="."]
+position = Vector2(320, 240)
+scale = Vector2(2, 2)
+texture = ExtResource("34")
+
+[node name="MarioBg" type="Sprite2D" parent="."]
+position = Vector2(319, 241)
+scale = Vector2(2, 2)
+texture = ExtResource("35")
+
+[node name="OutLookBG" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(320, 240)
+texture = ExtResource("36")
+
+[node name="Raz" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.0392157)
+position = Vector2(319, 241)
+scale = Vector2(2, 2)
+texture = ExtResource("37")
+script = ExtResource("38")
+
+[node name="HappyEffects" type="Node2D" parent="."]
+visible = false
+script = ExtResource("39")
+
+[node name="Rainbow" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(563, 277)
+scale = Vector2(2, 2)
+texture = ExtResource("40")
+
+[node name="Smile" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(419, 117)
+scale = Vector2(2, 2)
+texture = ExtResource("41")
+script = ExtResource("42")
+freq = 10
+
+[node name="Smile2" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(322, 291)
+scale = Vector2(2, 2)
+texture = ExtResource("41")
+script = ExtResource("42")
+freq = 9
+mag = 9
+
+[node name="Smile3" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(41, 337)
+scale = Vector2(2, 2)
+texture = ExtResource("41")
+script = ExtResource("42")
+freq = 8
+mag = 8
+
+[node name="Smile4" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(293, 79)
+scale = Vector2(2, 2)
+texture = ExtResource("41")
+script = ExtResource("42")
+freq = 7
+mag = 7
+
+[node name="Flower" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(51, 154)
+scale = Vector2(2, 2)
+texture = ExtResource("43")
+script = ExtResource("44")
+
+[node name="Flower2" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(588, 129)
+scale = Vector2(2, 2)
+texture = ExtResource("43")
+script = ExtResource("44")
+
+[node name="Flower3" type="Sprite2D" parent="HappyEffects"]
+position = Vector2(110, 290)
+scale = Vector2(2, 2)
+texture = ExtResource("43")
+script = ExtResource("44")
+
+[node name="GroundBricks" parent="." instance=ExtResource("45")]
+position = Vector2(310, 387)
+
+[node name="FlagPole" type="Sprite2D" parent="."]
+position = Vector2(863, 233)
+scale = Vector2(2, 2)
+texture = ExtResource("46")
+
+[node name="Fireworks" parent="FlagPole" instance=ExtResource("47")]
+position = Vector2(6.5, -61.5)
+
+[node name="Player" parent="." instance=ExtResource("48")]
+position = Vector2(187, 326)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UIHolderEmail" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("TextToTypeLabel", "TypedTextLabel", "WPMLabel", "ErrorsLabel", "TimeLabel", "TypedLabel", "PlayerNameLabel", "Cursor", "ErrorsPopup", "EmailSentPopup")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("49")
+TextToTypeLabel = NodePath("TextToTypeLabel")
+TypedTextLabel = NodePath("TypedTextLabel")
+WPMLabel = NodePath("WPMLabel")
+ErrorsLabel = NodePath("ErrorsPopup/ErrorsLabel")
+TimeLabel = NodePath("TimeLabel")
+TypedLabel = NodePath("TypedLabel")
+PlayerNameLabel = NodePath("PlayerNameLabel")
+Cursor = NodePath("Cursor3")
+ErrorsPopup = NodePath("ErrorsPopup")
+EmailSentPopup = NodePath("EmailSentPopup")
+
+[node name="WPMLabel" type="Label" parent="CanvasLayer/UIHolderEmail"]
+visible = false
+layout_mode = 1
+offset_left = 61.0
+offset_top = 121.0
+offset_right = 211.0
+offset_bottom = 144.0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "WPM: 0"
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/UIHolderEmail"]
+visible = false
+layout_mode = 0
+offset_left = 61.0
+offset_top = 153.0
+offset_right = 211.0
+offset_bottom = 176.0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "Time: 0"
+
+[node name="TypedLabel" type="Label" parent="CanvasLayer/UIHolderEmail"]
+visible = false
+layout_mode = 1
+offset_left = 61.0
+offset_top = 169.0
+offset_right = 226.0
+offset_bottom = 192.0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "Typed: 0"
+
+[node name="PlayerNameLabel" type="Label" parent="CanvasLayer/UIHolderEmail"]
+visible = false
+layout_mode = 1
+offset_left = 61.0
+offset_top = 185.0
+offset_right = 211.0
+offset_bottom = 208.0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "Player"
+
+[node name="TextToTypeLabel" type="RichTextLabel" parent="CanvasLayer/UIHolderEmail"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -460.0
+offset_top = 229.0
+offset_right = 460.0
+offset_bottom = 250.0
+grow_horizontal = 2
+theme = ExtResource("50")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "                    The quick brown fox jumps over the lazy dog. This is placeholder text. You should not see this message ever. If you do I messed up my code."
+scroll_active = false
+autowrap_mode = 0
+
+[node name="TypedTextLabel" type="RichTextLabel" parent="CanvasLayer/UIHolderEmail"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -460.0
+offset_top = 251.0
+offset_right = 460.0
+offset_bottom = 272.0
+grow_horizontal = 2
+theme = ExtResource("50")
+theme_override_colors/default_color = Color(0, 0.835294, 0, 1)
+bbcode_enabled = true
+text = "                    The quick"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Cursor3" type="ColorRect" parent="CanvasLayer/UIHolderEmail"]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 267.0
+offset_right = 195.0
+offset_bottom = 269.0
+color = Color(0, 0, 0, 1)
+
+[node name="Overlay" type="TextureRect" parent="CanvasLayer/UIHolderEmail"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("52")
+
+[node name="ErrorsPopup" type="TextureRect" parent="CanvasLayer/UIHolderEmail"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.5
+offset_top = -59.5
+offset_right = 196.5
+offset_bottom = 59.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("53")
+
+[node name="ErrorsLabel" type="Label" parent="CanvasLayer/UIHolderEmail/ErrorsPopup"]
+layout_mode = 0
+offset_left = 95.5
+offset_top = 65.5
+offset_right = 295.5
+offset_bottom = 88.5
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 8
+text = "999"
+horizontal_alignment = 1
+
+[node name="EmailSentPopup" type="TextureRect" parent="CanvasLayer/UIHolderEmail"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -54.5
+offset_right = 83.0
+offset_bottom = 54.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("54")
+
+[node name="MarioHead" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 240.0
+script = ExtResource("55")
+
+[node name="MarioVideoPlayer" type="VideoStreamPlayer" parent="CanvasLayer/MarioHead"]
+material = SubResource("ShaderMaterial_0repl")
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 240.0
+stream = SubResource("VideoStreamTheora_jux5c")
+volume_db = 3.0
+
+[node name="Fire" parent="CanvasLayer/MarioHead" instance=ExtResource("57")]
+position = Vector2(164, 199)
+
+[node name="MarioSpeech" type="Control" parent="CanvasLayer/MarioHead"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/MarioHead/MarioSpeech"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -40.0
+offset_right = 160.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+theme = ExtResource("50")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("58")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+scroll_active = false
+shortcut_keys_enabled = false
+
+[node name="FinalLevelController" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("InputController", "BillyC", "BillyCSpeechBubble", "PopupAd", "MarioHead", "MarioSpeechBubbleLabel", "VideoPlayer", "SFXWinDing", "SFXWinChimes", "SFXSlideUp", "SFXSlideDown", "SFXMarioHurt", "SFXMarioHurt2", "SFXMarioHurt3", "SFXMarioHurt4", "SFXMarioHurtFinal", "SFXFireStart", "SFXFireLoop", "HappyEffects", "BlackFade", "Fire", "TryTypingLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("59")
+InputController = NodePath("../../InputController")
+BillyC = NodePath("BillyC")
+BillyCSpeechBubble = NodePath("SpeechBubbleBillyC")
+PopupAd = NodePath("PopupAd")
+MarioHead = NodePath("../MarioHead")
+MarioSpeechBubbleLabel = NodePath("../MarioHead/MarioSpeech/RichTextLabel")
+VideoPlayer = NodePath("../MarioHead/MarioVideoPlayer")
+SFXWinDing = NodePath("../../SFX/SFXWinDing")
+SFXWinChimes = NodePath("../../SFX/SFXWinChimes")
+SFXSlideUp = NodePath("../../SFX/SFXSlideUp")
+SFXSlideDown = NodePath("../../SFX/SFXSlideDown")
+SFXMarioHurt = NodePath("../../SFX/SFXMarioHurt")
+SFXMarioHurt2 = NodePath("../../SFX/SFXMarioHurt2")
+SFXMarioHurt3 = NodePath("../../SFX/SFXMarioHurt3")
+SFXMarioHurt4 = NodePath("../../SFX/SFXMarioHurt4")
+SFXMarioHurtFinal = NodePath("../../SFX/SFXMarioHurtFinal")
+SFXFireStart = NodePath("../../SFX/SFXFireStart")
+SFXFireLoop = NodePath("../../SFX/SFXFireLoop")
+HappyEffects = NodePath("../../HappyEffects")
+StarEffect = ExtResource("60")
+BlackFade = NodePath("../BlackFade")
+Fire = NodePath("../MarioHead/Fire")
+TryTypingLabel = NodePath("TryTypingLabel")
+
+[node name="FinalLevelStateMachine" type="Node" parent="CanvasLayer/FinalLevelController" node_paths=PackedStringArray("initial_state", "FinalLevelController")]
+script = ExtResource("61")
+initial_state = NodePath("Part0State")
+FinalLevelController = NodePath("..")
+
+[node name="Part0State" type="Node" parent="CanvasLayer/FinalLevelController/FinalLevelStateMachine"]
+script = ExtResource("62")
+
+[node name="TypingBadState" type="Node" parent="CanvasLayer/FinalLevelController/FinalLevelStateMachine"]
+script = ExtResource("63")
+
+[node name="TypingGoodState" type="Node" parent="CanvasLayer/FinalLevelController/FinalLevelStateMachine"]
+script = ExtResource("64")
+
+[node name="Part1State" type="Node" parent="CanvasLayer/FinalLevelController/FinalLevelStateMachine"]
+script = ExtResource("65")
+
+[node name="Part2State" type="Node" parent="CanvasLayer/FinalLevelController/FinalLevelStateMachine"]
+script = ExtResource("66")
+
+[node name="Part3State" type="Node" parent="CanvasLayer/FinalLevelController/FinalLevelStateMachine"]
+script = ExtResource("67")
+
+[node name="BillyC" type="TextureRect" parent="CanvasLayer/FinalLevelController"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -206.0
+offset_top = -193.0
+offset_right = 44.0
+offset_bottom = 17.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(210, 205)
+texture = ExtResource("68")
+script = ExtResource("69")
+
+[node name="SpeechBubbleBillyC" type="TextureRect" parent="CanvasLayer/FinalLevelController" node_paths=PackedStringArray("SFXSaxSounds", "SFXSaxLast", "BillyC")]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -435.0
+offset_top = -232.0
+offset_right = -135.0
+offset_bottom = 18.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(125, 205)
+texture = ExtResource("70")
+script = ExtResource("71")
+SFXSaxSounds = [NodePath("../../../SFX/Sax/SFXSax1"), NodePath("../../../SFX/Sax/SFXSax2"), NodePath("../../../SFX/Sax/SFXSax3"), NodePath("../../../SFX/Sax/SFXSax4"), NodePath("../../../SFX/Sax/SFXSax5")]
+SFXSaxLast = NodePath("../../../SFX/SFXSaxLast")
+BillyC = NodePath("../BillyC")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/FinalLevelController/SpeechBubbleBillyC"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -99.0
+offset_top = -80.0
+offset_right = 91.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+theme = ExtResource("50")
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("58")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+scroll_active = false
+shortcut_keys_enabled = false
+
+[node name="PopupAd" type="TextureRect" parent="CanvasLayer/FinalLevelController"]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -399.0
+offset_top = -125.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(393, 119)
+texture = ExtResource("72")
+script = ExtResource("73")
+
+[node name="AnimationPlayerPopup" type="AnimationPlayer" parent="CanvasLayer/FinalLevelController/PopupAd"]
+libraries = {
+"": SubResource("AnimationLibrary_jgkvg")
+}
+autoplay = "popup"
+
+[node name="ButtonPopup" type="Button" parent="CanvasLayer/FinalLevelController/PopupAd"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0x7ly")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_o2w5u")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_w2tuh")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_cym12")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yw42e")
+
+[node name="FlashNegative" type="ColorRect" parent="CanvasLayer/FinalLevelController"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.412, 0.706, 1)
+script = ExtResource("75")
+
+[node name="FlashPositive" type="ColorRect" parent="CanvasLayer/FinalLevelController"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0, 1)
+script = ExtResource("75")
+
+[node name="TryTypingLabel" type="RichTextLabel" parent="CanvasLayer/FinalLevelController"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 175.0
+offset_right = 250.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+theme = ExtResource("50")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("58")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[outline_size=5][outline_color=black]A mysterious voice says: 
+[wave amp=25.0 freq=13.0]\"Maybe you should try typing something else...\"
+[/wave]
+[/outline_color][/outline_size]"
+scroll_active = false
+shortcut_keys_enabled = false
+script = ExtResource("76")
+
+[node name="UIHolderStandard" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("TextToTypeLabel", "TypedTextLabel", "WPMLabel", "ErrorsLabel", "TimeLabel", "TypedLabel", "PlayerNameLabel", "Cursor")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("49")
+TextToTypeLabel = NodePath("TextToTypeLabel")
+TypedTextLabel = NodePath("TypedTextLabel")
+WPMLabel = NodePath("WPMLabel")
+ErrorsLabel = NodePath("ErrorsLabel")
+TimeLabel = NodePath("TimeLabel")
+TypedLabel = NodePath("TypedLabel")
+PlayerNameLabel = NodePath("PlayerNameLabel")
+Cursor = NodePath("Cursor3")
+
+[node name="WPMLabel" type="Label" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -55.0
+offset_right = 165.0
+offset_bottom = -32.0
+grow_vertical = 0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "WPM: 0"
+
+[node name="ErrorsLabel" type="Label" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -30.0
+offset_right = 215.0
+offset_bottom = -7.0
+grow_vertical = 0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "Errors: 0"
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -55.0
+offset_right = 10.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "Time: 0"
+
+[node name="TypedLabel" type="Label" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -30.0
+offset_bottom = -7.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "Typed: 000/000"
+
+[node name="PlayerNameLabel" type="Label" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -30.0
+offset_right = 75.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("50")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("51")
+theme_override_font_sizes/font_size = 16
+text = "Player"
+horizontal_alignment = 1
+
+[node name="TextToTypeLabel" type="RichTextLabel" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -458.0
+offset_top = 226.0
+offset_right = 462.0
+offset_bottom = 247.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("50")
+text = "                    The quick brown fox jumps over the lazy dog. This is placeholder text. You should not see this message ever. If you do I messed up my code."
+scroll_active = false
+autowrap_mode = 0
+
+[node name="TypedTextLabel" type="RichTextLabel" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -458.0
+offset_top = 248.0
+offset_right = 462.0
+offset_bottom = 269.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("50")
+theme_override_colors/default_color = Color(0, 0.835294, 0, 1)
+bbcode_enabled = true
+text = "                    The quick"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Cursor3" type="ColorRect" parent="CanvasLayer/UIHolderStandard"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 264.0
+offset_right = 197.0
+offset_bottom = 266.0
+mouse_filter = 2
+
+[node name="PauseMenu" type="Panel" parent="CanvasLayer"]
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -150.0
+offset_right = 225.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_65k8e")
+script = ExtResource("77")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PauseMenu"]
+layout_mode = 0
+offset_right = 450.0
+offset_bottom = 300.0
+texture = ExtResource("78")
+
+[node name="PauseLabel" type="Label" parent="CanvasLayer/PauseMenu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -75.0
+offset_top = 10.0
+offset_right = 75.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme = ExtResource("50")
+theme_override_font_sizes/font_size = 32
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonContinue" type="Button" parent="CanvasLayer/PauseMenu/VBoxContainer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("50")
+
+[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/VBoxContainer/ButtonContinue"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONTINUE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/PauseMenu/VBoxContainer/ButtonContinue"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonQuit" type="Button" parent="CanvasLayer/PauseMenu/VBoxContainer"]
+custom_minimum_size = Vector2(250, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("50")
+
+[node name="Label" type="Label" parent="CanvasLayer/PauseMenu/VBoxContainer/ButtonQuit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "QUIT LESSON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/PauseMenu/VBoxContainer/ButtonQuit"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlackFade" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("79")
+
+[connection signal="button_up" from="CanvasLayer/FinalLevelController/PopupAd/ButtonPopup" to="CanvasLayer/FinalLevelController/FinalLevelStateMachine/Part2State" method="_on_button_popup_button_up"]
+[connection signal="button_up" from="CanvasLayer/PauseMenu/VBoxContainer/ButtonContinue" to="CanvasLayer/PauseMenu" method="_on_button_continue_button_up"]
+[connection signal="button_up" from="CanvasLayer/PauseMenu/VBoxContainer/ButtonQuit" to="CanvasLayer/PauseMenu" method="_on_button_quit_button_up"]

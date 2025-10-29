@@ -1,0 +1,10 @@
+{
+	"lines": [
+		{"text": "Welcome to the final lesson. I want you to type these words and not stop...", "flag": 0, "waitTime": 4, "autoProceed": true},
+		{"text": "Yes... yes... keep typing... I love it when you type all these words... oh yeah....", "flag": 0, "waitTime": 2.75, "autoProceed": true},
+		{"text": "Don't even think about typing the wrong words. In fact...", "flag": 0, "waitTime": 2.75, "autoProceed": true},
+		{"text": "Ha! Now everything you type gets corrected to my words! Ha ha!", "flag": 2, "waitTime": 2.75, "autoProceed": true},
+		{"text": "", "flag": 0, "waitTime": 4, "autoProceed": true},
+		{"text": "Hey whats a going on?", "flag": 0, "waitTime": 3, "autoProceed": true}
+	]
+}

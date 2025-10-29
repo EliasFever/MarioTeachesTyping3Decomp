@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://jy3um8dieagc"]
+
+[ext_resource type="Texture2D" uid="uid://c1wgfqlmnm6lr" path="res://Art/Static/static1.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://0x256q8etl78" path="res://Art/Static/static2.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://l66or02xbv2o" path="res://Art/Static/static3.png" id="3"]
+[ext_resource type="Script" path="res://Scripts/GlitchStatic.gd" id="4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kk1j8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_kk1j8")
+autoplay = "default"
+script = ExtResource("4")

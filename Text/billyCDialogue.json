@@ -1,0 +1,20 @@
+{
+	"lines": [
+		{"text": "Hey it's me [wave amp=25.0 freq=13.0][color=skyblue][outline_size=5][outline_color=black]Billy C.[/outline_color][/outline_size][/color][/wave]", "flag": 0, "waitTime": 2.75, "autoProceed": true},
+		{"text": "It looks like you're\nin trouble, but I\nthink I can help.", "flag": 0, "waitTime": 3, "autoProceed": true},
+		{"text": "All these negative words you type\ngive Mario the\npower he desires.", "flag": 0, "waitTime": 3.5, "autoProceed": true},
+		{"text": "We need to type\npositive words to\nweaken him.", "flag": 0, "waitTime": 3.5, "autoProceed": true},
+		{"text": "I have an idea.\nYou may not know it but I'm a bit of\na computer wiz.", "flag": 0, "waitTime": 3, "autoProceed": true},
+		{"text": "I can hack the\ngame to change\neverything you\ntype.", "flag": 0, "waitTime": 3, "autoProceed": true},
+		{"text": "Hang on...", "flag": 0, "waitTime": 2, "autoProceed": true},
+		{"text": "Ok ready!\nJust start typing\nanything and I'll\nconvert it to\npositive words!", "flag": 1, "waitTime": 3.5, "autoProceed": true},
+		{"text": "", "flag": 0, "waitTime": 3.5, "autoProceed": true},
+		{"text": "It's working!", "flag": 0, "waitTime": 3, "autoProceed": true},
+		{"text": "Faster! The more\npositivity the\nweaker he gets!", "flag": 0, "waitTime": 3, "autoProceed": true},
+		{"text": "Keep typing\nPLAYERNAME!\nYou can do it!", "flag": 0, "waitTime": 3, "autoProceed": true},
+		{"text": "", "flag": 0, "waitTime": 5, "autoProceed": true},
+		{"text": "You did it!\nGreat job!\nYour country is \nproud of you!", "flag": 0, "waitTime": 3, "autoProceed": true}
+	]
+}
+
+

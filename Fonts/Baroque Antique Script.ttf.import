@@ -1,0 +1,32 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://dp4d5g2k0g7w8"
+path="res://.godot/imported/Baroque Antique Script.ttf-45909059ed4ae713c903fbb3f77d43bc.fontdata"
+
+[deps]
+
+source_file="res://Fonts/Baroque Antique Script.ttf"
+dest_files=["res://.godot/imported/Baroque Antique Script.ttf-45909059ed4ae713c903fbb3f77d43bc.fontdata"]
+
+[params]
+
+Rendering=null
+antialiasing=1
+generate_mipmaps=false
+multichannel_signed_distance_field=false
+msdf_pixel_range=8
+msdf_size=48
+allow_system_fallback=true
+force_autohinter=false
+hinting=1
+oversampling=0.0
+Fallbacks=null
+fallbacks=[]
+Compress=null
+compress=true
+preload=[]
+language_support={}
+script_support={}
+opentype_features={}

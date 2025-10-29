@@ -1,0 +1,226 @@
+[gd_scene load_steps=14 format=3 uid="uid://bi2khq61hlh1m"]
+
+[ext_resource type="AudioStream" uid="uid://bt8lmo5nvckfx" path="res://Audio/SFX/buzz.wav" id="1"]
+[ext_resource type="AudioStream" uid="uid://r2jofmux3yum" path="res://Audio/SFX/waltuh.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://do85i5os8vsi5" path="res://Audio/SFX/boing.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://bqu0thmer4df8" path="res://Audio/SFX/bee.wav" id="4"]
+[ext_resource type="Script" path="res://Scripts/NameEntryController.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://bsq31xbauo1j1" path="res://Scenes/FullScreenController.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://rto4hljq250i" path="res://Art/menuBG3Export.png" id="7"]
+[ext_resource type="Theme" uid="uid://ds4hqxrhkln7x" path="res://Themes/mainTheme.tres" id="8"]
+[ext_resource type="Script" path="res://Scripts/Bounce.gd" id="9"]
+[ext_resource type="Shader" path="res://Shaders/ChromaKeyShader.gdshader" id="10"]
+[ext_resource type="Script" path="res://Scripts/BlackFade.gd" id="11"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0r25q"]
+shader = ExtResource("10")
+shader_parameter/chroma_key_color = Color(0, 1, 0, 1)
+shader_parameter/pickup_range = 0.75
+shader_parameter/fade_amount = 0.1
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_7mpyh"]
+file = "res://Video/MTT/001Intro.ogv"
+
+[node name="Node2D" type="Node2D"]
+
+[node name="SFXBuzz" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1")
+panning_strength = 0.0
+
+[node name="SFXWaltuh" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2")
+volume_db = -4.0
+panning_strength = 0.0
+
+[node name="SFXZucchini" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3")
+volume_db = -5.0
+panning_strength = 0.0
+
+[node name="SFXBee" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4")
+volume_db = -5.0
+panning_strength = 0.0
+
+[node name="NameEntryController" type="Node" parent="." node_paths=PackedStringArray("NameEntry", "WarningLabel", "SFXBuzz", "SFXWaltuh", "SFXZucchini", "SFXBee", "VideoPlayer", "BlackFade")]
+script = ExtResource("5")
+NameEntry = NodePath("../CanvasLayer/Control/HBoxContainer/NameEntery")
+WarningLabel = NodePath("../CanvasLayer/Control/WarningLabel")
+SFXBuzz = NodePath("../SFXBuzz")
+SFXWaltuh = NodePath("../SFXWaltuh")
+SFXZucchini = NodePath("../SFXZucchini")
+SFXBee = NodePath("../SFXBee")
+VideoPlayer = NodePath("../CanvasLayer/Control/MarioVideoPlayer")
+BlackFade = NodePath("../CanvasLayer/Control/BlackFade")
+
+[node name="FullScreenController" parent="." instance=ExtResource("6")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.54902, 0.341176, 0.862745, 1)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7")
+
+[node name="EnterNameLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -15.0
+offset_right = 225.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8")
+theme_override_font_sizes/font_size = 32
+text = "Enter Your Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.0
+offset_top = 50.0
+offset_right = 137.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="NameEntery" type="LineEdit" parent="CanvasLayer/Control/HBoxContainer"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme = ExtResource("8")
+alignment = 1
+max_length = 10
+context_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+caret_blink = true
+
+[node name="OkButton" type="Button" parent="CanvasLayer/Control/HBoxContainer"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("8")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/OkButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "OK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WarningLabel" type="Label" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = 110.0
+offset_right = 225.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8")
+theme_override_colors/font_color = Color(1, 0.247059, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "That's not your real name!"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9")
+freq = 16
+mag = 5
+
+[node name="ButtonBack" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -55.0
+offset_right = 90.0
+offset_bottom = -10.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("8")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/ButtonBack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "BACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarioVideoPlayer" type="VideoStreamPlayer" parent="CanvasLayer/Control"]
+material = SubResource("ShaderMaterial_0r25q")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_right = 160.0
+offset_bottom = 240.0
+grow_horizontal = 2
+stream = SubResource("VideoStreamTheora_7mpyh")
+
+[node name="BlackFade" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("11")
+
+[connection signal="text_submitted" from="CanvasLayer/Control/HBoxContainer/NameEntery" to="NameEntryController" method="_on_name_entery_text_submitted"]
+[connection signal="button_up" from="CanvasLayer/Control/HBoxContainer/OkButton" to="NameEntryController" method="_on_button_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/ButtonBack" to="NameEntryController" method="_on_button_back_button_up"]

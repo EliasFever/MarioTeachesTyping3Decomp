@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3 uid="uid://efcvai7pamun"]
+
+[ext_resource type="Script" path="res://Scripts/fireworks.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://kt3iw0f7kwdv" path="res://Audio/SFX/Explosion44.wav" id="2"]
+[ext_resource type="Texture2D" uid="uid://dbolsrfllggfp" path="res://Art/Particles/firework.png" id="3"]
+
+[sub_resource type="Curve" id="Curve_0op5v"]
+_data = [Vector2(0, 0.787642), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Fireworks" type="Node2D"]
+script = ExtResource("1")
+
+[node name="SFXFirework" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2")
+max_polyphony = 4
+panning_strength = 0.0
+
+[node name="particles1" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("3")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.4
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_0op5v")
+color = Color(1, 1, 0, 1)
+
+[node name="particles2" type="CPUParticles2D" parent="."]
+position = Vector2(67, 31)
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("3")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.4
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_0op5v")
+color = Color(0, 1, 0, 1)
+
+[node name="particles3" type="CPUParticles2D" parent="."]
+position = Vector2(-56, 66)
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("3")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.4
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_0op5v")
+color = Color(1, 0, 0, 1)

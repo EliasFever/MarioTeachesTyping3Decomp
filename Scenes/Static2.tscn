@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3 uid="uid://dp01g77d0vfof"]
+
+[ext_resource type="Texture2D" uid="uid://b444uqfhwbivk" path="res://Art/Static/s1.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://qfq0vd2i0lyj" path="res://Art/Static/s2.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b5kt4ttbawah4" path="res://Art/Static/s3.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dm1u4glmqf8of" path="res://Art/Static/s4.png" id="4"]
+[ext_resource type="Script" path="res://Scripts/GlitchStatic.gd" id="5"]
+[ext_resource type="AudioStream" uid="uid://d1rjn5khgwryo" path="res://Audio/SFX/static.wav" id="6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i54v2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D"]
+modulate = Color(1, 0, 1, 1)
+sprite_frames = SubResource("SpriteFrames_i54v2")
+autoplay = "default"
+script = ExtResource("5")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6")
+volume_db = -10.0
+autoplay = true

@@ -1,0 +1,310 @@
+[gd_scene load_steps=10 format=3 uid="uid://dw4dsqfwpaat3"]
+
+[ext_resource type="Script" path="res://Scripts/TitleController.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bsq31xbauo1j1" path="res://Scenes/FullScreenController.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://blcd7717y7d8u" path="res://Art/TitleBG.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bwlss4wv2tlbj" path="res://Art/logo.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bkhoxl4ey1hff" path="res://Art/logo2.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bom1rl7tq5rcb" path="res://Art/trashLogoSmall.png" id="6"]
+[ext_resource type="Theme" uid="uid://ds4hqxrhkln7x" path="res://Themes/mainTheme.tres" id="7"]
+[ext_resource type="Script" path="res://Scripts/BlackFade.gd" id="8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0051"]
+bg_color = Color(0, 0.0117647, 0, 1)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TitleController" type="Node" parent="." node_paths=PackedStringArray("NewGamePanel", "ContinueButton", "LogoNormal", "LogoZ", "BlackFade")]
+script = ExtResource("1")
+NewGamePanel = NodePath("../CanvasLayer/Control/NewGamePanel")
+ContinueButton = NodePath("../CanvasLayer/Control/ContinueButton")
+LogoNormal = NodePath("../CanvasLayer/Control/LogoNormal")
+LogoZ = NodePath("../CanvasLayer/Control/LogoZ")
+BlackFade = NodePath("../CanvasLayer/Control/BlackFade")
+
+[node name="FullScreenController" parent="." instance=ExtResource("2")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("3")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.376471, 0.121569, 0.470588, 1)
+
+[node name="LogoNormal" type="TextureRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+texture = ExtResource("4")
+
+[node name="LogoZ" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+texture = ExtResource("5")
+
+[node name="BigTrashLogo" type="TextureRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -145.0
+offset_top = -80.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("6")
+
+[node name="NewGameButton" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 64.9998
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("7")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/NewGameButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7")
+text = "NEW GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 75.0
+offset_right = 100.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("7")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/ContinueButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7")
+text = "CONTINUE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DisableOverlay" type="Panel" parent="CanvasLayer/Control/ContinueButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControlsLabel" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -238.0
+offset_top = -75.0
+offset_right = 238.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("7")
+theme_override_font_sizes/font_size = 25
+text = "F11: Fullscreen
+ESC: Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewGamePanel" type="Panel" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -160.0
+offset_right = 250.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e0051")
+
+[node name="ControlsLabel" type="Label" parent="CanvasLayer/Control/NewGamePanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -238.0
+offset_top = 42.855
+offset_right = 238.0
+offset_bottom = 123.855
+grow_horizontal = 2
+theme = ExtResource("7")
+text = "Overwrite your save 
+and start a new game?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/NewGamePanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -202.0
+offset_top = -100.0
+offset_right = 202.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="YesButton" type="Button" parent="CanvasLayer/Control/NewGamePanel/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("7")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/NewGamePanel/HBoxContainer/YesButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7")
+text = "YES WAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoButton" type="Button" parent="CanvasLayer/Control/NewGamePanel/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("7")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/NewGamePanel/HBoxContainer/NoButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7")
+text = "NO WAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitBack" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -55.0
+offset_right = 90.0
+offset_bottom = -10.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("7")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/QuitBack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BlackFade" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("8")
+
+[connection signal="button_up" from="CanvasLayer/Control/NewGameButton" to="TitleController" method="_on_new_game_button_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/ContinueButton" to="TitleController" method="_on_continue_button_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/NewGamePanel/HBoxContainer/YesButton" to="TitleController" method="_on_yes_button_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/NewGamePanel/HBoxContainer/NoButton" to="TitleController" method="_on_no_button_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/QuitBack" to="TitleController" method="_on_quit_back_button_up"]

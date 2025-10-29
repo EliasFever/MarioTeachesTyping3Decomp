@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctvjwtnvb77x3"]
+
+[ext_resource type="Script" path="res://Scripts/MenuMusicPlayer.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://prgi0nlefrke" path="res://Audio/Music/mttSelect.wav" id="2"]
+[ext_resource type="Script" path="res://Scripts/MusicFader.gd" id="3"]
+
+[node name="MenuMusicPlayer" type="Node2D"]
+script = ExtResource("1")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2")
+script = ExtResource("3")

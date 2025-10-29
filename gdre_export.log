@@ -1,0 +1,37 @@
+GDRE Tools v2.0.1
+Windows 10.0.19044, AMD Radeon (TM) Graphics, vulkan
+Opening file: C:/Users/Elias/Downloads/MarioTeachesTyping3Windows/MarioTeachesTyping3.exe
+Guessing bytecode revision from engine version: 4.2.1 (rev 0x77af6ca)
+Loaded 157 imported files
+Detected Engine Version: 4.2.1
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Verified 443 files, no errors detected!
+Extracted 443 files, no errors detected!
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     0
+Failed scripts:                         0
+Imported resources for export session:  157
+Successfully converted:                 157
+Lossy:                                  1
+Rewrote metadata:                       133
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.2.1 to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

@@ -1,0 +1,200 @@
+[gd_scene load_steps=11 format=3 uid="uid://blilg41fgwv5s"]
+
+[ext_resource type="Script" path="res://Scripts/BonusController.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bsq31xbauo1j1" path="res://Scenes/FullScreenController.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://6off6yw4o181" path="res://Art/BTS/BTS1.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://d3miq0qe7ql5s" path="res://Art/BTS/BTS2.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cytdvhpsk3at6" path="res://Art/BTS/BTS3.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://di5rfs3ecvqyl" path="res://Art/BTS/BTS4.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://b00o852g3qj6x" path="res://Art/BTS/BTS5.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://brfn0lwe5qf81" path="res://Art/BTS/BTS6.png" id="8"]
+[ext_resource type="Theme" uid="uid://ds4hqxrhkln7x" path="res://Themes/mainTheme.tres" id="9"]
+[ext_resource type="Script" path="res://Scripts/BlackFade.gd" id="10"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CreditsController" type="Node" parent="." node_paths=PackedStringArray("BlackFade", "btsPics")]
+script = ExtResource("1")
+BlackFade = NodePath("../CanvasLayer/BlackFade")
+btsPics = [NodePath("../CanvasLayer/Control/BTS1"), NodePath("../CanvasLayer/Control/BTS2"), NodePath("../CanvasLayer/Control/BTS3"), NodePath("../CanvasLayer/Control/BTS4"), NodePath("../CanvasLayer/Control/BTS5"), NodePath("../CanvasLayer/Control/BTS6")]
+
+[node name="FullScreenController" parent="." instance=ExtResource("2")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34902, 0.423529, 0.898039, 1)
+
+[node name="BTS1" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("3")
+
+[node name="BTS2" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("4")
+
+[node name="BTS3" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("5")
+
+[node name="BTS4" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("6")
+
+[node name="BTS5" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("7")
+
+[node name="BTS6" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 480.0
+texture = ExtResource("8")
+
+[node name="Header" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -166.5
+offset_right = 166.5
+offset_bottom = 80.0
+grow_horizontal = 2
+theme = ExtResource("9")
+text = "Behind the Scenes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonBack" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -55.0
+offset_right = 90.0
+offset_bottom = -10.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("9")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/ButtonBack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "BACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonPrev" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -55.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("9")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/ButtonPrev"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "PREV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonNext" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -55.0
+offset_right = 85.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("9")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/ButtonNext"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "NEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BlackFade" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("10")
+
+[connection signal="button_up" from="CanvasLayer/Control/ButtonBack" to="CreditsController" method="_on_button_back_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/ButtonPrev" to="CreditsController" method="_on_button_prev_button_up"]
+[connection signal="button_up" from="CanvasLayer/Control/ButtonNext" to="CreditsController" method="_on_button_next_button_up"]

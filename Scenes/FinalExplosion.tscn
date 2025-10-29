@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cradeyt3khcq5"]
+
+[ext_resource type="Texture2D" uid="uid://bsx68ogetvnk3" path="res://Art/Particles/particle.png" id="1"]
+
+[sub_resource type="Curve" id="Curve_0op5v"]
+_data = [Vector2(0, 0.787642), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Explosion" type="CPUParticles2D"]
+emitting = false
+amount = 64
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+texture = ExtResource("1")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 300.0
+initial_velocity_max = 400.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_0op5v")
+color = Color(0.85098, 0.196078, 0.8, 1)
